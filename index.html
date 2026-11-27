@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Éclat &amp; Botanica — Botanical Skincare &amp; Thoughtful Gifting</title>
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Geometric UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF8F5',
+            cream: '#F3EFE8',
+            sand: '#EAE3D6',
+            sage: {
+              DEFAULT: '#7A8B76',
+              light: '#94A490',
+              dark: '#5D6C5A',
+              tint: '#EDF1EC'
+            },
+            clay: {
+              DEFAULT: '#C47D64',
+              light: '#D69983',
+              dark: '#A5634C',
+              tint: '#F8EDE9'
+            },
+            charcoal: {
+              DEFAULT: '#23211E',
+              muted: '#5E5952',
+              subtle: '#8A8379'
+            },
+            borderline: '#E6E0D6'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(35, 33, 30, 0.06)',
+            card: '0 4px 20px -2px rgba(35, 33, 30, 0.04)',
+            float: '0 20px 45px -12px rgba(35, 33, 30, 0.14)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #23211E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle paper grain texture overlay */
+    .paper-texture {
+      background-image: radial-gradient(rgba(35, 33, 30, 0.035) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5CEC2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7A8B76;
+    }
+
+    /* Smooth card image zoom */
+    .product-visual {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .product-visual {
+      transform: scale(1.05);
+    }
+
+    /* Handwritten style accent for gift card preview */
+    .handwritten-note {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+    }
+
+    /* Drawer & Modal transitions */
+    .backdrop-fade {
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .drawer-slide {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mobile-drawer-slide {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* No-scrollbar helper for horizontal filter pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sage/20 selection:text-charcoal">
+
+  <!-- =========================================================
+       1. ANNOUNCEMENT BAR
+  ========================================================== -->
+  <div class="bg-charcoal text-alabaster text-xs tracking-wide py-2.5 px-4 text-center relative z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-3">
+      <button id="prevAnnouncement" aria-label="Previous offer" class="opacity-60 hover:opacity-100 transition p-1">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <p id="announcementText" class="font-normal transition-opacity duration-300">
+        Complimentary Botanical Gift Wrapping &amp; Sample Trio on Orders Over $75
+      </p>
+      <button id="nextAnnouncement" aria-label="Next offer" class="opacity-60 hover:opacity-100 transition p-1">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. STICKY FROSTED-GLASS HEADER
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-alabaster/85 backdrop-blur-md border-b border-borderline transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between">
+      <!-- Left: Mobile Hamburger + Desktop Nav -->
+      <div class="flex items-center gap-4 lg:gap-8">
+        <button id="openMobileMenuBtn" aria-label="Open menu" class="lg:hidden p-2 -ml-2 text-charcoal hover:text-sage transition rounded-lg">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+        </button>
+
+        <nav class="hidden lg:flex items-center gap-7 text-sm text-charcoal-muted font-medium">
+          <a href="#catalog" data-filter-link="All" class="hover:text-charcoal transition py-1">Skincare</a>
+          <a href="#catalog" data-filter-link="Gift Sets" class="hover:text-charcoal transition py-1">Curated Gifts</a>
+          <a href="#gift-builder" class="text-clay-dark hover:text-clay transition py-1 flex items-center gap-1.5">
+            <span>Gift Box Builder</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-clay"></span>
+          </a>
+          <a href="#philosophy" class="hover:text-charcoal transition py-1">Rituals</a>
+          <a href="#journal" class="hover:text-charcoal transition py-1">Journal</a>
+        </nav>
+      </div>
+
+      <!-- Center: Brand Wordmark -->
+      <a href="#" class="flex flex-col items-center group">
+        <span class="font-serif text-2xl sm:text-3xl tracking-tight font-medium text-charcoal">
+          Éclat <span class="italic font-normal text-sage">&amp;</span> Botanica
+        </span>
+        <span class="text-[9px] uppercase tracking-[0.28em] text-charcoal-subtle hidden sm:block -mt-1">
+          Apothecary &amp; Gifting
+        </span>
+      </a>
+
+      <!-- Right: Search & Cart Bag -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <button id="openSearchBtn" aria-label="Search products" class="p-2.5 text-charcoal hover:text-sage transition rounded-full hover:bg-cream/80 flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+          </svg>
+          <span class="hidden md:inline text-xs font-medium text-charcoal-muted">Search</span>
+        </button>
+
+        <button id="openCartBtn" aria-label="Open shopping bag" class="relative p-2.5 text-charcoal hover:text-sage transition rounded-full hover:bg-cream/80 flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 016 0v2" />
+          </svg>
+          <span class="hidden sm:inline text-xs font-medium">Bag</span>
+          <span id="cartBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-semibold bg-charcoal text-alabaster rounded-full transition-transform">
+            2
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. HERO SECTION (ASYMMETRIC EDITORIAL SPLIT + BESPOKE SVG ART)
+  ========================================================== -->
+  <section class="relative overflow-hidden border-b border-borderline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Column: Editorial Copy & Dual CTAs -->
+        <div class="lg:col-span-6 space-y-6 sm:space-y-8 text-left">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cream border border-borderline text-xs font-medium text-charcoal-muted">
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            <span>Autumn / Winter Botanical Harvest</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[64px] leading-[1.06] font-normal tracking-tight text-charcoal">
+            Cold-Pressed Rituals, <br class="hidden sm:block" />
+            <span class="italic text-sage-dark">Wrapped in Quiet</span> Luxury.
+          </h1>
+
+          <p class="text-base sm:text-lg text-charcoal-muted leading-relaxed max-w-xl font-light">
+            Small-batch botanical formulations crafted in apothecary glass alongside heirloom linen gift boxes—designed to restore luminous skin and elevate the art of thoughtful giving.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <a href="#catalog" class="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-charcoal text-alabaster text-sm font-medium tracking-wide hover:bg-sage-dark transition shadow-soft">
+              Shop Skincare
+            </a>
+            <a href="#gift-builder" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-cream border border-borderline text-charcoal text-sm font-medium tracking-wide hover:border-clay hover:bg-clay-tint/50 transition">
+              <span>Build a Custom Gift Box</span>
+              <svg class="w-4 h-4 text-clay" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Trust Highlights -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-borderline max-w-lg">
+            <div>
+              <p class="font-serif text-xl sm:text-2xl text-charcoal">100%</p>
+              <p class="text-xs text-charcoal-subtle mt-0.5">Cold-Pressed Actives</p>
+            </div>
+            <div>
+              <p class="font-serif text-xl sm:text-2xl text-charcoal">UV Glass</p>
+              <p class="text-xs text-charcoal-subtle mt-0.5">Refillable Apothecary</p>
+            </div>
+            <div>
+              <p class="font-serif text-xl sm:text-2xl text-charcoal">Wax-Sealed</p>
+              <p class="text-xs text-charcoal-subtle mt-0.5">Handwritten Gift Notes</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Artistic Botanical Still-Life Composition (Inline SVG + Layered Cards) -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-3xl bg-gradient-to-br from-cream via-sand/60 to-sage-tint/80 border border-borderline p-6 sm:p-10 shadow-soft overflow-hidden">
+            <!-- Decorative organic arch background -->
+            <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-clay/10 blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -left-16 w-72 h-72 rounded-full bg-sage/15 blur-2xl pointer-events-none"></div>
+
+            <!-- Bespoke Editorial Still Life Illustration -->
+            <div class="relative z-10 flex items-center justify-center py-4">
+              <svg viewBox="0 0 460 390" class="w-full max-w-md h-auto drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Botanical skincare apothecary bottles and curated linen gift box illustration">
+                <!-- Soft Arch Backdrop -->
+                <path d="M90 355V180C90 102.68 152.68 40 230 40C307.32 40 370 102.68 370 180V355H90Z" fill="#FAF8F5" stroke="#E6E0D6" stroke-width="1.5"/>
+                
+                <!-- Botanical Eucalyptus & Olive Branch Left -->
+                <path d="M125 320C105 250 112 175 152 108" stroke="#7A8B76" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="112" cy="238" rx="18" ry="9" transform="rotate(-35 112 238)" fill="#94A490" fill-opacity="0.65"/>
+                <ellipse cx="136" cy="212" rx="17" ry="8.5" transform="rotate(28 136 212)" fill="#7A8B76" fill-opacity="0.75"/>
+                <ellipse cx="116" cy="182" rx="19" ry="9" transform="rotate(-32 116 182)" fill="#94A490" fill-opacity="0.7"/>
+                <ellipse cx="144" cy="154" rx="16" ry="8" transform="rotate(25 144 154)" fill="#7A8B76" fill-opacity="0.65"/>
+                <ellipse cx="132" cy="126" rx="15" ry="7.5" transform="rotate(-22 132 126)" fill="#94A490" fill-opacity="0.8"/>
+
+                <!-- Botanical Chamomile / Dried Stem Right -->
+                <path d="M335 325C350 265 342 195 308 130" stroke="#C47D64" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="308" cy="126" r="11" fill="#E9C7B9"/>
+                <circle cx="308" cy="126" r="5" fill="#C47D64"/>
+                <circle cx="344" cy="184" r="9" fill="#E9C7B9"/>
+                <circle cx="344" cy="184" r="4" fill="#C47D64"/>
+                <ellipse cx="324" cy="232" rx="16" ry="7" transform="rotate(-25 324 232)" fill="#D69983" fill-opacity="0.55"/>
+
+                <!-- Linen Gift Box (Back Right) -->
+                <rect x="235" y="218" width="118" height="122" rx="10" fill="#EAE3D6" stroke="#D3C9B8" stroke-width="1.5"/>
+                <rect x="231" y="206" width="126" height="22" rx="6" fill="#F3EFE8" stroke="#D3C9B8" stroke-width="1.5"/>
+                <!-- Silk Ribbon -->
+                <rect x="288" y="206" width="12" height="134" fill="#C47D64" fill-opacity="0.85"/>
+                <!-- Wax Seal -->
+                <circle cx="294" cy="264" r="14" fill="#A5634C"/>
+                <circle cx="294" cy="264" r="9" stroke="#F8EDE9" stroke-width="1" stroke-dasharray="2 2"/>
+
+                <!-- Tall Amber Apothecary Dropper Bottle (Center Left) -->
+                <rect x="148" y="168" width="76" height="172" rx="18" fill="#8C583A" stroke="#6E4229" stroke-width="1.5"/>
+                <!-- Glass Highlight -->
+                <rect x="158" y="182" width="10" height="142" rx="5" fill="#FAF8F5" fill-opacity="0.18"/>
+                <!-- Bottle Neck & Dropper Pipette -->
+                <rect x="171" y="144" width="30" height="24" rx="4" fill="#23211E"/>
+                <path d="M176 144V122C176 116.477 180.477 112 186 112C191.523 112 196 116.477 196 122V144H176Z" fill="#3A3631"/>
+                <!-- Cream Minimalist Label -->
+                <rect x="156" y="208" width="60" height="96" rx="4" fill="#FAF8F5"/>
+                <line x1="168" y1="226" x2="204" y2="226" stroke="#23211E" stroke-width="1.5"/>
+                <line x1="173" y1="236" x2="199" y2="236" stroke="#7A8B76" stroke-width="1.5"/>
+                <circle cx="186" cy="262" r="10" stroke="#C47D64" stroke-width="1.2"/>
+                <line x1="168" y1="286" x2="204" y2="286" stroke="#8A8379" stroke-width="1"/>
+
+                <!-- Frosted Sage Cream Jar (Foreground Center) -->
+                <rect x="206" y="274" width="78" height="66" rx="14" fill="#EDF1EC" stroke="#B9C5B6" stroke-width="1.5"/>
+                <rect x="202" y="260" width="86" height="18" rx="7" fill="#5D6C5A"/>
+                <rect x="218" y="292" width="54" height="32" rx="3" fill="#FAF8F5"/>
+                <line x1="228" y1="304" x2="262" y2="304" stroke="#23211E" stroke-width="1.4"/>
+                <line x1="233" y1="312" x2="257" y2="312" stroke="#C47D64" stroke-width="1.2"/>
+
+                <!-- Ground Shadow Line -->
+                <ellipse cx="235" cy="346" rx="145" ry="8" fill="#23211E" fill-opacity="0.08"/>
+              </svg>
+            </div>
+
+            <!-- Floating Interactive Feature Pill -->
+            <div class="relative z-10 mt-2 bg-alabaster/95 backdrop-blur-sm border border-borderline rounded-2xl p-4 flex items-center justify-between gap-4 shadow-card">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-clay-tint text-clay flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 12v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8m16 0H4m16 0l-2-5H6L4 12m8-5v15m0-15c-1.5-3-5-3-5 0h5zm0 0c1.5-3 5-3 5 0h-5z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-clay-dark font-semibold">Signature Feature</p>
+                  <p class="text-sm font-medium text-charcoal">Curate a 3-Piece Custom Gift Set — Save 15%</p>
+                </div>
+              </div>
+              <a href="#gift-builder" class="px-3.5 py-2 rounded-lg bg-charcoal text-alabaster text-xs font-medium hover:bg-sage-dark transition shrink-0">
+                Customize
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. CATEGORY & CONCERN FILTER BAR + CURATED PRODUCT GRID
+  ========================================================== -->
+  <section id="catalog" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs uppercase tracking-[0.2em] text-sage-dark font-semibold">Botanical Apothecary</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoal mt-2">
+          Curated Formulations &amp; Gifts
+        </h2>
+      </div>
+      <p class="text-sm text-charcoal-muted max-w-md leading-relaxed">
+        Every formulation is cold-blended in small batches using wild-harvested botanicals and bottled in recyclable UV-protective glass.
+      </p>
+    </div>
+
+    <!-- Filter Pills & Active Search Indicator -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-borderline">
+      <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+        <button data-category="All" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-charcoal text-alabaster transition shrink-0">
+          All Creations
+        </button>
+        <button data-category="Serums & Oils" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cream text-charcoal-muted hover:text-charcoal border border-borderline transition shrink-0">
+          Serums &amp; Oils
+        </button>
+        <button data-category="Cleansers" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cream text-charcoal-muted hover:text-charcoal border border-borderline transition shrink-0">
+          Cleansers
+        </button>
+        <button data-category="Gift Sets" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cream text-charcoal-muted hover:text-charcoal border border-borderline transition shrink-0">
+          Gift Sets
+        </button>
+        <button data-category="Candles & Body" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cream text-charcoal-muted hover:text-charcoal border border-borderline transition shrink-0">
+          Candles &amp; Body
+        </button>
+      </div>
+
+      <!-- Inline Search Input -->
+      <div class="relative w-full sm:w-64">
+        <input
+          id="catalogSearchInput"
+          type="text"
+          placeholder="Filter by ingredient or name..."
+          class="w-full pl-9 pr-8 py-2 rounded-full bg-cream/70 border border-borderline text-xs sm:text-sm text-charcoal placeholder-charcoal-subtle focus:outline-none focus:border-sage focus:bg-white transition"
+        />
+        <svg class="w-4 h-4 text-charcoal-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+        </svg>
+        <button id="clearCatalogSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-charcoal-subtle hover:text-charcoal text-xs">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7 mt-10">
+      <!-- Dynamically populated by JS -->
+    </div>
+
+    <!-- Empty State for Search -->
+    <div id="emptyCatalogState" class="hidden text-center py-16 bg-cream/50 rounded-3xl border border-borderline mt-8">
+      <p class="font-serif text-2xl text-charcoal">No botanical creations match your filter.</p>
+      <p class="text-sm text-charcoal-muted mt-2">Try clearing your search term or exploring all categories.</p>
+      <button id="resetFiltersBtn" class="mt-5 px-5 py-2.5 rounded-full bg-charcoal text-alabaster text-xs font-medium hover:bg-sage-dark transition">
+        Show All Products
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. INTERACTIVE "CUSTOM GIFT BOX BUILDER" SECTION
+  ========================================================== -->
+  <section id="gift-builder" class="py-16 sm:py-24 bg-cream/70 border-y border-borderline paper-texture">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-clay-tint text-clay-dark text-xs font-semibold tracking-wider uppercase mb-3">
+          Bespoke Gifting Studio
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl text-charcoal">
+          Build Your Custom Gift Box
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal-muted mt-3 leading-relaxed">
+          Select an heirloom linen keepsake box, curate any three botanical treasures, and compose a personal note sealed in botanical wax. Enjoy <strong class="text-charcoal font-medium">15% bundle savings</strong> automatically.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        
+        <!-- LEFT 7 COLS: 3-STEP CONFIGURATION -->
+        <div class="lg:col-span-7 space-y-8 bg-alabaster rounded-3xl border border-borderline p-6 sm:p-8 shadow-card">
+          
+          <!-- STEP 1: Choose Box Aesthetic -->
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-serif text-2xl text-charcoal flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-charcoal text-alabaster font-sans text-xs font-semibold flex items-center justify-center">1</span>
+                <span>Choose Keepsake Box Aesthetic</span>
+              </h3>
+              <span id="selectedBoxLabel" class="text-xs font-medium text-sage-dark">Linen Ivory</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5" id="boxColorOptions">
+              <button type="button" data-box="ivory" class="box-style-btn active flex items-center gap-3 p-3.5 rounded-2xl border-2 border-charcoal bg-cream/60 text-left transition">
+                <span class="w-9 h-9 rounded-xl bg-[#EAE3D6] border border-[#D4C9B8] shrink-0 shadow-inner"></span>
+                <div>
+                  <p class="text-sm font-medium text-charcoal">Linen Ivory</p>
+                  <p class="text-[11px] text-charcoal-subtle">Raw oat weave &amp; clay seal</p>
+                </div>
+              </button>
+
+              <button type="button" data-box="sage" class="box-style-btn flex items-center gap-3 p-3.5 rounded-2xl border border-borderline bg-alabaster hover:border-sage text-left transition">
+                <span class="w-9 h-9 rounded-xl bg-[#7A8B76] border border-[#5D6C5A] shrink-0 shadow-inner"></span>
+                <div>
+                  <p class="text-sm font-medium text-charcoal">Sage Botanical</p>
+                  <p class="text-[11px] text-charcoal-subtle">Pressed herb &amp; cream ribbon</p>
+                </div>
+              </button>
+
+              <button type="button" data-box="clay" class="box-style-btn flex items-center gap-3 p-3.5 rounded-2xl border border-borderline bg-alabaster hover:border-clay text-left transition">
+                <span class="w-9 h-9 rounded-xl bg-[#C47D64] border border-[#A5634C] shrink-0 shadow-inner"></span>
+                <div>
+                  <p class="text-sm font-medium text-charcoal">Terracotta Clay</p>
+                  <p class="text-[11px] text-charcoal-subtle">Warm earth &amp; linen tie</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <hr class="border-borderline" />
+
+          <!-- STEP 2: Pick Any 3 Products -->
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-serif text-2xl text-charcoal flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-charcoal text-alabaster font-sans text-xs font-semibold flex items-center justify-center">2</span>
+                <span>Select 3 Botanical Treasures</span>
+              </h3>
+              <span id="builderSlotCounter" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sage-tint text-sage-dark">
+                2 / 3 Selected
+              </span>
+            </div>
+
+            <div id="builderProductPicker" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <hr class="border-borderline" />
+
+          <!-- STEP 3: Handwritten Gift Note -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-serif text-2xl text-charcoal flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-charcoal text-alabaster font-sans text-xs font-semibold flex items-center justify-center">3</span>
+                <span>Wax-Sealed Gift Note</span>
+              </h3>
+              <span id="noteCharCount" class="text-xs text-charcoal-subtle">58 / 140</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+              <input
+                id="giftRecipientInput"
+                type="text"
+                maxlength="35"
+                value="For Clara,"
+                placeholder="Recipient salutation (e.g., For Clara,)"
+                class="px-3.5 py-2.5 rounded-xl bg-cream/60 border border-borderline text-sm text-charcoal focus:outline-none focus:border-sage"
+              />
+              <input
+                id="giftSenderInput"
+                type="text"
+                maxlength="35"
+                value="With warmth, Camille"
+                placeholder="Sign-off (e.g., With love, Maya)"
+                class="px-3.5 py-2.5 rounded-xl bg-cream/60 border border-borderline text-sm text-charcoal focus:outline-none focus:border-sage"
+              />
+            </div>
+
+            <textarea
+              id="giftMessageInput"
+              rows="2"
+              maxlength="140"
+              placeholder="Write your heartfelt message to be printed on cotton stationery..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cream/60 border border-borderline text-sm text-charcoal focus:outline-none focus:border-sage resize-none"
+            >Wishing you slow mornings, quiet rituals, and radiant skin all season long.</textarea>
+          </div>
+        </div>
+
+        <!-- RIGHT 5 COLS: LIVE VISUAL GIFT BOX & STATIONERY PREVIEW -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
+          <div id="giftBoxPreviewCard" class="rounded-3xl p-6 sm:p-8 border border-borderline shadow-soft transition-colors duration-300 bg-[#EAE3D6]">
+            <div class="flex items-center justify-between mb-4">
+              <span id="previewBoxTag" class="text-[11px] uppercase tracking-[0.2em] font-semibold text-charcoal/80">
+                Linen Ivory Edition
+              </span>
+              <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-alabaster/80 text-charcoal">
+                15% Bundle Savings
+              </span>
+            </div>
+
+            <!-- 3 Visual Slots inside the Gift Box -->
+            <div class="bg-alabaster/90 backdrop-blur-sm rounded-2xl p-4 border border-charcoal/10 shadow-inner">
+              <div class="grid grid-cols-3 gap-3" id="giftBoxVisualSlots">
+                <!-- Dynamically rendered 3 slots -->
+              </div>
+            </div>
+
+            <!-- Live Textured Stationery Card Preview -->
+            <div class="mt-4 rounded-2xl bg-[#FAF8F5] border border-[#DFD8CA] p-5 shadow-sm relative overflow-hidden">
+              <!-- Decorative Wax Seal -->
+              <div class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-clay text-alabaster flex items-center justify-center shadow-sm border border-clay-dark/30" title="Botanical Wax Seal">
+                <span class="font-serif italic text-sm">É&amp;B</span>
+              </div>
+              <p class="text-[10px] uppercase tracking-[0.22em] text-charcoal-subtle mb-2">Cotton Stationery Preview</p>
+              <p id="previewSalutation" class="handwritten-note text-lg text-charcoal font-medium">For Clara,</p>
+              <p id="previewMessage" class="handwritten-note text-base sm:text-lg text-charcoal-muted leading-snug mt-1 min-h-[44px]">
+                Wishing you slow mornings, quiet rituals, and radiant skin all season long.
+              </p>
+              <p id="previewSender" class="handwritten-note text-base text-charcoal mt-2 text-right">
+                With warmth, Camille
+              </p>
+            </div>
+
+            <!-- Pricing & Add Custom Bundle CTA -->
+            <div class="mt-6 pt-5 border-t border-charcoal/15 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-charcoal/75">Curated 3-Piece Set</p>
+                <div class="flex items-baseline gap-2 mt-0.5">
+                  <span id="bundleFinalPrice" class="font-serif text-3xl text-charcoal font-medium">$112.20</span>
+                  <span id="bundleOriginalPrice" class="text-sm text-charcoal/60 line-through">$132.00</span>
+                </div>
+              </div>
+
+              <button
+                id="addCustomBoxBtn"
+                type="button"
+                class="px-5 py-3.5 rounded-xl bg-charcoal text-alabaster text-xs sm:text-sm font-medium hover:bg-sage-dark transition shadow-soft disabled:opacity-45 disabled:cursor-not-allowed"
+              >
+                Add Gift Box to Bag
+              </button>
+            </div>
+            <p id="builderValidationHint" class="hidden text-xs text-clay-dark font-medium mt-2.5 text-center">
+              Please choose 3 products above to complete your gift box.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. BRAND PHILOSOPHY / INGREDIENTS HIGHLIGHT
+  ========================================================== -->
+  <section id="philosophy" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-xs uppercase tracking-[0.22em] text-sage-dark font-semibold">Our Apothecary Ethos</span>
+      <h2 class="font-serif text-3xl sm:text-5xl text-charcoal mt-2">
+        Pure Formulations, Thoughtful Gifting
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+      <!-- Pillar 1 -->
+      <div class="p-8 rounded-3xl bg-cream/60 border border-borderline hover:border-sage/60 transition">
+        <div class="w-12 h-12 rounded-2xl bg-sage-tint text-sage-dark flex items-center justify-center mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c4.5-3 7-7.5 7-12a7 7 0 10-14 0c0 4.5 2.5 9 7 12z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 11v6m0-4l3-2m-3 3l-3-2" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-2xl text-charcoal">Cold-Pressed Botanicals</h3>
+        <p class="text-sm text-charcoal-muted leading-relaxed mt-3">
+          We extract phytonutrients without heat or chemical solvents—preserving delicate fatty acids, wild rosehip antioxidants, and calming blue tansy azulene at peak potency.
+        </p>
+      </div>
+
+      <!-- Pillar 2 -->
+      <div class="p-8 rounded-3xl bg-cream/60 border border-borderline hover:border-sage/60 transition">
+        <div class="w-12 h-12 rounded-2xl bg-sand text-charcoal flex items-center justify-center mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v4l-3 3v9a2 2 0 002 2h6a2 2 0 002-2v-9l-3-3V3" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-2xl text-charcoal">Plastic-Neutral Glass Vessels</h3>
+        <p class="text-sm text-charcoal-muted leading-relaxed mt-3">
+          Every elixir is housed in European amber and frosted apothecary glass to shield botanical actives from UV oxidation while remaining infinitely recyclable and refillable.
+        </p>
+      </div>
+
+      <!-- Pillar 3 -->
+      <div class="p-8 rounded-3xl bg-cream/60 border border-borderline hover:border-clay/60 transition">
+        <div class="w-12 h-12 rounded-2xl bg-clay-tint text-clay-dark flex items-center justify-center mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-2xl text-charcoal">Complimentary Wax-Sealed Notes</h3>
+        <p class="text-sm text-charcoal-muted leading-relaxed mt-3">
+          Gifting is an intimate ritual. Each parcel arrives nestled in unbleached linen tissue with your custom message printed on heavy cotton rag paper and hand-stamped in clay wax.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. BOTANICAL JOURNAL / RITUAL NOTES
+  ========================================================== -->
+  <section id="journal" class="py-16 sm:py-20 bg-cream/40 border-t border-borderline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-[0.2em] text-clay-dark font-semibold">The Apothecary Journal</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-charcoal mt-1.5">Seasonal Rituals &amp; Field Notes</h2>
+        </div>
+        <a href="#catalog" class="text-sm font-medium text-charcoal hover:text-sage-dark underline underline-offset-4">
+          Explore Seasonal Formulations →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="rounded-2xl bg-alabaster border border-borderline p-6 flex flex-col justify-between hover:shadow-card transition">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-sage-dark font-semibold">Evening Ritual • 4 Min Read</span>
+            <h3 class="font-serif text-2xl text-charcoal mt-2 leading-snug">
+              Facial Gua Sha &amp; Lymphatic Release with Warm Botanical Oils
+            </h3>
+            <p class="text-sm text-charcoal-muted mt-2.5 leading-relaxed">
+              How three unhurried minutes of sculptural massage boosts microcirculation and seals overnight barrier hydration.
+            </p>
+          </div>
+          <button type="button" data-quick-product="p1" class="mt-5 text-left text-xs font-semibold text-charcoal hover:text-clay transition">
+            Shop the Evening Elixir →
+          </button>
+        </article>
+
+        <article class="rounded-2xl bg-alabaster border border-borderline p-6 flex flex-col justify-between hover:shadow-card transition">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-clay-dark font-semibold">Art of Gifting • 3 Min Read</span>
+            <h3 class="font-serif text-2xl text-charcoal mt-2 leading-snug">
+              Curating a Restorative Sanctuary Box for New Mothers &amp; Hosts
+            </h3>
+            <p class="text-sm text-charcoal-muted mt-2.5 leading-relaxed">
+              Pairing gentle neroli hydrosols with hand-poured fig leaf candles for moments that call for calm and care.
+            </p>
+          </div>
+          <a href="#gift-builder" class="mt-5 text-left text-xs font-semibold text-charcoal hover:text-clay transition">
+            Open Gift Box Builder →
+          </a>
+        </article>
+
+        <article class="rounded-2xl bg-alabaster border border-borderline p-6 flex flex-col justify-between hover:shadow-card transition">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-sage-dark font-semibold">Ingredient Study • 5 Min Read</span>
+            <h3 class="font-serif text-2xl text-charcoal mt-2 leading-snug">
+              Why Cold-Pressed Bakuchiol &amp; Cloudberry Outperform Synthetic Retinoids
+            </h3>
+            <p class="text-sm text-charcoal-muted mt-2.5 leading-relaxed">
+              A closer look at gentle plant-derived cell turnover without barrier disruption or photosensitivity.
+            </p>
+          </div>
+          <button type="button" data-quick-product="p5" class="mt-5 text-left text-xs font-semibold text-charcoal hover:text-clay transition">
+            Discover Bakuchiol Renewal Drops →
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. EDITORIAL FOOTER
+  ========================================================== -->
+  <footer class="bg-charcoal text-alabaster pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-alabaster/15">
+        
+        <!-- Brand Story & Newsletter -->
+        <div class="lg:col-span-5 space-y-5">
+          <a href="#" class="inline-block font-serif text-3xl text-alabaster">
+            Éclat <span class="italic text-sage-light">&amp;</span> Botanica
+          </a>
+          <p class="text-sm text-alabaster/75 leading-relaxed max-w-md">
+            Small-batch botanical skincare and heirloom gift parcels crafted in Provence &amp; Portland. Join our apothecary dispatch for seasonal harvest notes and 10% off your first ritual.
+          </p>
+
+          <form id="newsletterForm" class="flex flex-col sm:flex-row gap-2.5 max-w-md pt-1">
+            <input
+              id="newsletterEmail"
+              type="email"
+              required
+              placeholder="Enter your email address"
+              class="flex-1 px-4 py-3 rounded-xl bg-alabaster/10 border border-alabaster/20 text-sm text-alabaster placeholder-alabaster/50 focus:outline-none focus:border-sage-light"
+            />
+            <button type="submit" class="px-6 py-3 rounded-xl bg-alabaster text-charcoal text-sm font-medium hover:bg-sand transition shrink-0">
+              Subscribe
+            </button>
+          </form>
+          <p id="newsletterFeedback" class="hidden text-xs text-sage-light font-medium">
+            Welcome to Éclat &amp; Botanica. Your 10% welcome code is BOTANICA10.
+          </p>
+        </div>
+
+        <!-- Links Columns -->
+        <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.2em] text-alabaster/50 font-semibold mb-4">Apothecary</h4>
+            <ul class="space-y-2.5 text-alabaster/80">
+              <li><a href="#catalog" data-filter-link="Serums & Oils" class="hover:text-white transition">Serums &amp; Facial Oils</a></li>
+              <li><a href="#catalog" data-filter-link="Cleansers" class="hover:text-white transition">Botanical Cleansers</a></li>
+              <li><a href="#catalog" data-filter-link="Candles & Body" class="hover:text-white transition">Candles &amp; Body Care</a></li>
+              <li><a href="#catalog" data-filter-link="Gift Sets" class="hover:text-white transition">Curated Gift Sets</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.2em] text-alabaster/50 font-semibold mb-4">Gifting Concierge</h4>
+            <ul class="space-y-2.5 text-alabaster/80">
+              <li><a href="#gift-builder" class="hover:text-white transition">Custom Gift Box Builder</a></li>
+              <li><a href="#philosophy" class="hover:text-white transition">Wax-Sealed Stationery</a></li>
+              <li><a href="#gift-builder" class="hover:text-white transition">Corporate &amp; Bridal Gifting</a></li>
+              <li><a href="#philosophy" class="hover:text-white transition">Glass Refill Program</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.2em] text-alabaster/50 font-semibold mb-4">Client Care</h4>
+            <ul class="space-y-2.5 text-alabaster/80">
+              <li><a href="#philosophy" class="hover:text-white transition">Ingredient Glossary</a></li>
+              <li><a href="#journal" class="hover:text-white transition">Shipping &amp; Gift Delivery</a></li>
+              <li><a href="#journal" class="hover:text-white transition">Sustainability Report</a></li>
+              <li><a href="#journal" class="hover:text-white transition">Contact Apothecary</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-alabaster/50">
+        <p>© 2026 Éclat &amp; Botanica Apothecary. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <span>Cruelty-Free</span>
+          <span>•</span>
+          <span>Plastic-Neutral</span>
+          <span>•</span>
+          <span>Cold-Pressed</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       9. MOBILE NAVIGATION DRAWER
+  ========================================================== -->
+  <div id="mobileMenuBackdrop" class="fixed inset-0 bg-charcoal/40 backdrop-blur-xs z-50 opacity-0 invisible backdrop-fade">
+    <div id="mobileMenuDrawer" class="w-80 max-w-[85vw] h-full bg-alabaster border-r border-borderline p-6 flex flex-col justify-between -translate-x-full mobile-drawer-slide">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-borderline">
+          <span class="font-serif text-2xl text-charcoal">Éclat <span class="italic text-sage">&amp;</span> Botanica</span>
+          <button id="closeMobileMenuBtn" aria-label="Close menu" class="p-2 text-charcoal-muted hover:text-charcoal rounded-lg">
+            ✕
+          </button>
+        </div>
+
+        <nav class="mt-6 flex flex-col space-y-4 text-base font-medium text-charcoal">
+          <a href="#catalog" data-filter-link="All" class="mobile-nav-link py-1.5 hover:text-sage-dark">Shop All Skincare</a>
+          <a href="#catalog" data-filter-link="Gift Sets" class="mobile-nav-link py-1.5 hover:text-sage-dark">Curated Gift Sets</a>
+          <a href="#gift-builder" class="mobile-nav-link py-1.5 text-clay-dark flex items-center justify-between">
+            <span>Custom Gift Box Builder</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-clay-tint">Save 15%</span>
+          </a>
+          <a href="#philosophy" class="mobile-nav-link py-1.5 hover:text-sage-dark">Our Botanical Ethos</a>
+          <a href="#journal" class="mobile-nav-link py-1.5 hover:text-sage-dark">Apothecary Journal</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-borderline text-xs text-charcoal-muted space-y-2">
+        <p class="font-medium text-charcoal">Complimentary Gift Wrapping</p>
+        <p>Every order over $75 includes linen gift wrap &amp; our 3-piece botanical discovery trio.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       10. QUICK VIEW PRODUCT MODAL
+  ========================================================== -->
+  <div id="quickViewModal" class="fixed inset-0 bg-charcoal/45 backdrop-blur-xs z-50 opacity-0 invisible backdrop-fade flex items-center justify-center p-4">
+    <div id="quickViewContent" class="bg-alabaster border border-borderline rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-float p-6 sm:p-8 relative">
+      <button id="closeQuickViewBtn" aria-label="Close Quick View" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream border border-borderline text-charcoal flex items-center justify-center hover:bg-sand transition">
+        ✕
+      </button>
+      <div id="quickViewBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       11. SLIDE-OVER SHOPPING CART DRAWER
+  ========================================================== -->
+  <div id="cartBackdrop" class="fixed inset-0 bg-charcoal/45 backdrop-blur-xs z-50 opacity-0 invisible backdrop-fade flex justify-end">
+    <aside id="cartDrawer" class="w-full max-w-md bg-alabaster h-full border-l border-borderline flex flex-col justify-between translate-x-full drawer-slide shadow-float">
+      
+      <!-- Cart Header + Free Shipping Progress -->
+      <div class="p-6 border-b border-borderline bg-cream/50">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif text-2xl text-charcoal">Your Apothecary Bag</h2>
+          <button id="closeCartBtn" aria-label="Close shopping bag" class="w-8 h-8 rounded-full bg-alabaster border border-borderline text-charcoal flex items-center justify-center hover:bg-sand transition">
+            ✕
+          </button>
+        </div>
+
+        <!-- Free Shipping / Sample Trio Threshold Bar ($75) -->
+        <div class="mt-4">
+          <p id="shippingProgressText" class="text-xs text-charcoal-muted mb-2">
+            You’ve unlocked <strong class="text-sage-dark">Complimentary Shipping &amp; Sample Trio!</strong>
+          </p>
+          <div class="w-full h-2 rounded-full bg-sand overflow-hidden">
+            <div id="shippingProgressBar" class="h-full bg-sage rounded-full transition-all duration-500" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Cart Footer: Gift Wrap Toggle, Subtotal & Checkout -->
+      <div class="p-6 border-t border-borderline bg-cream/60 space-y-4">
+        <!-- Complimentary Gift Wrap Toggle -->
+        <label class="flex items-start gap-3 p-3 rounded-2xl bg-alabaster border border-borderline cursor-pointer select-none">
+          <input id="giftWrapCheckbox" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-[#7A8B76] rounded" />
+          <div class="text-xs">
+            <span class="font-medium text-charcoal block">Include Signature Linen Gift Wrap &amp; Wax Seal</span>
+            <span class="text-charcoal-subtle">Complimentary presentation in recyclable cotton paper</span>
+          </div>
+        </label>
+
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-charcoal-muted">
+            <span>Shipping</span>
+            <span id="cartShippingLabel" class="font-medium text-sage-dark">Complimentary</span>
+          </div>
+          <div class="flex justify-between text-base font-semibold text-charcoal pt-1">
+            <span>Estimated Subtotal</span>
+            <span id="cartSubtotal" class="font-serif text-2xl">$0.00</span>
+          </div>
+        </div>
+
+        <button id="checkoutBtn" type="button" class="w-full py-4 rounded-xl bg-charcoal text-alabaster text-sm font-medium tracking-wide hover:bg-sage-dark transition shadow-soft">
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       12. CHECKOUT CONFIRMATION MODAL (No alert() used!)
+  ========================================================== -->
+  <div id="checkoutModal" class="fixed inset-0 bg-charcoal/50 backdrop-blur-xs z-50 opacity-0 invisible backdrop-fade flex items-center justify-center p-4">
+    <div class="bg-alabaster border border-borderline rounded-3xl max-w-md w-full p-7 sm:p-8 text-center shadow-float">
+      <div class="w-14 h-14 rounded-full bg-sage-tint text-sage-dark mx-auto flex items-center justify-center mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <span class="text-[11px] uppercase tracking-[0.22em] text-clay-dark font-semibold">Order Reserved</span>
+      <h3 class="font-serif text-3xl text-charcoal mt-1">Thank You for Your Ritual</h3>
+      <p class="text-sm text-charcoal-muted mt-3 leading-relaxed">
+        Your apothecary parcel is being prepared in our studio with cold-pressed formulations and your chosen botanical presentation.
+      </p>
+      <div class="mt-5 p-4 rounded-2xl bg-cream border border-borderline text-xs text-charcoal space-y-1">
+        <p class="font-medium">Confirmation #EB-2026-849</p>
+        <p id="checkoutSummaryLine" class="text-charcoal-muted">Includes complimentary wax-sealed stationery</p>
+      </div>
+      <button id="closeCheckoutModalBtn" class="mt-6 w-full py-3.5 rounded-xl bg-charcoal text-alabaster text-sm font-medium hover:bg-sage-dark transition">
+        Continue Exploring
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       13. SUBTLE TOAST NOTIFICATION
+  ========================================================== -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-charcoal text-alabaster px-4 py-3 rounded-2xl shadow-float flex items-center gap-3 text-xs sm:text-sm border border-alabaster/10">
+      <span class="w-2 h-2 rounded-full bg-sage-light"></span>
+      <span id="toastMessage">Added to your apothecary bag</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT
+  ========================================================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. PRODUCT CATALOG DATA WITH BESPOKE VECTOR ILLUSTRATIONS
+    // ---------------------------------------------------------
+    const PRODUCTS = [
+      {
+        id: 'p1',
+        name: 'Nocturne Blue Tansy & Rosehip Elixir',
+        category: 'Serums & Oils',
+        badge: 'Bestseller',
+        ingredients: 'Wild Rosehip, Moroccan Blue Tansy, Squalane',
+        volume: '30 ml / 1.0 fl oz',
+        rating: 4.9,
+        reviews: 184,
+        price: 68,
+        bgTint: 'from-[#EDF1EC] to-[#E2E9E0]',
+        vesselType: 'amber-dropper',
+        accentColor: '#7A8B76',
+        skinTypes: 'Dry, Sensitive & Combination Skin',
+        description: 'A velvety, cold-pressed facial oil that calms visible redness overnight while replenishing essential ceramides for a dewy morning luminosity.',
+        ritual: 'Warm 3–4 drops between palms and press gently onto damp skin after misting.'
+      },
+      {
+        id: 'p2',
+        name: 'Neroli & Oat Milk Velvet Cleanser',
+        category: 'Cleansers',
+        badge: 'Gentle Daily',
+        ingredients: 'Colloidal Oat, Orange Blossom, Chamomile',
+        volume: '120 ml / 4.0 fl oz',
+        rating: 4.8,
+        reviews: 129,
+        price: 42,
+        bgTint: 'from-[#F3EFE8] to-[#EAE2D4]',
+        vesselType: 'frosted-pump',
+        accentColor: '#C47D64',
+        skinTypes: 'All Skin Types, Including Delicate Barriers',
+        description: 'A cushiony, non-stripping botanical milk that melts away mineral SPF and daily impurities while soothing the skin barrier.',
+        ritual: 'Massage two pumps onto dry or damp skin for 60 seconds, then rinse with lukewarm water.'
+      },
+      {
+        id: 'p3',
+        name: 'The Sanctuary Ritual Trio',
+        category: 'Gift Sets',
+        badge: 'Limited Gift Edition',
+        ingredients: 'Rosehip Elixir, Neroli Cleanser & Gua Sha',
+        volume: '3-Piece Linen Box',
+        rating: 5.0,
+        reviews: 96,
+        price: 124,
+        bgTint: 'from-[#F8EDE9] to-[#EFE0D9]',
+        vesselType: 'gift-box',
+        accentColor: '#A5634C',
+        skinTypes: 'Universal Gifting Favorite',
+        description: 'Presented in our signature oat-linen keepsake box with a hand-carved green aventurine Gua Sha stone and wax-sealed botanical card.',
+        ritual: 'Cleanse with Neroli Milk, apply 4 drops of Nocturne Elixir, and sculpt upward along cheekbones.'
+      },
+      {
+        id: 'p4',
+        name: 'Wild Fig & Hinoki Cedar Soy Candle',
+        category: 'Candles & Body',
+        badge: 'Hand-Poured',
+        ingredients: 'Japanese Hinoki, Green Fig Leaf, Coconut Wax',
+        volume: '210 g / 55 hr burn',
+        rating: 4.9,
+        reviews: 152,
+        price: 46,
+        bgTint: 'from-[#EFECE6] to-[#E3DDD2]',
+        vesselType: 'ceramic-candle',
+        accentColor: '#5D6C5A',
+        skinTypes: 'Home Sanctuary & Evening Unwind',
+        description: 'Poured into a reusable stoneware vessel with an unbleached cotton wick, evoking sun-warmed fig orchards and misty cedar forests.',
+        ritual: 'Trim wick to 5mm before each lighting and allow wax pool to reach edges on first burn.'
+      },
+      {
+        id: 'p5',
+        name: 'Cloudberry & Bakuchiol Renewal Drops',
+        category: 'Serums & Oils',
+        badge: 'Plant Retinol',
+        ingredients: '1% Pure Bakuchiol, Arctic Cloudberry, Sea Buckthorn',
+        volume: '30 ml / 1.0 fl oz',
+        rating: 4.8,
+        reviews: 112,
+        price: 72,
+        bgTint: 'from-[#F6ECE4] to-[#EBDCCF]',
+        vesselType: 'amber-dropper',
+        accentColor: '#C47D64',
+        skinTypes: 'Dull, Uneven & Mature Skin',
+        description: 'A gentle botanical alternative to retinol that visibly refines texture, softens fine lines, and restores bounce without irritation.',
+        ritual: 'Apply 2–3 drops nightly before moisturizer. Safe for year-round botanical care.'
+      },
+      {
+        id: 'p6',
+        name: 'Damask Rose & White Tea Hydrosol Mist',
+        category: 'Cleansers',
+        badge: 'Cult Favorite',
+        ingredients: 'Steam-Distilled Damask Rose, White Peony Tea',
+        volume: '100 ml / 3.4 fl oz',
+        rating: 4.9,
+        reviews: 204,
+        price: 38,
+        bgTint: 'from-[#F7ECEA] to-[#ECDDD9]',
+        vesselType: 'mist-bottle',
+        accentColor: '#C47D64',
+        skinTypes: 'Dehydrated & Travel-Weary Skin',
+        description: 'Copper-still distilled rose petals harvested at dawn deliver an ultra-fine veil of antioxidant hydration and pH balance.',
+        ritual: 'Mist generously after cleansing to prime skin for facial oils, or throughout the day.'
+      },
+      {
+        id: 'p7',
+        name: 'Golden Honey & Matcha Polishing Balm',
+        category: 'Cleansers',
+        badge: 'Small Batch',
+        ingredients: 'Raw Wildflower Honey, Uji Matcha, Jojoba Beads',
+        volume: '60 ml / 2.0 fl oz',
+        rating: 4.7,
+        reviews: 78,
+        price: 54,
+        bgTint: 'from-[#EDF1EC] to-[#DFE7DD]',
+        vesselType: 'cream-jar',
+        accentColor: '#7A8B76',
+        skinTypes: 'Congested & Combination Skin',
+        description: 'A lush balm-to-milk exfoliating mask that gently buffs away dullness with dissolving jojoba spheres and antioxidant green tea.',
+        ritual: 'Leave on for 10 minutes as a softening mask, then massage with wet fingertips to rinse.'
+      },
+      {
+        id: 'p8',
+        name: 'Botanist’s Hand & Body Balm Duo',
+        category: 'Gift Sets',
+        badge: 'Hostess Gift',
+        ingredients: 'Shea Butter, Petitgrain, Sweet Almond Oil',
+        volume: '2 × 75 ml Tubes',
+        rating: 4.9,
+        reviews: 88,
+        price: 58,
+        bgTint: 'from-[#EFECE4] to-[#E4DFD3]',
+        vesselType: 'gift-box',
+        accentColor: '#7A8B76',
+        skinTypes: 'Dry Hands & Winter Skin',
+        description: 'Two brushed aluminum apothecary tubes wrapped in letterpress botanical paper—formulated to nourish hardworking hands without greasiness.',
+        ritual: 'Massage into cuticles and hands after washing or before sleep.'
+      }
+    ];
+
+    // Helper: Generate bespoke inline SVG art for each vessel type
+    function renderVesselSVG(vesselType, accentColor = '#7A8B76', compact = false) {
+      const sizeClass = compact ? 'w-14 h-16' : 'w-32 h-36 sm:w-36 sm:h-40';
+      if (vesselType === 'amber-dropper') {
+        return `
+          <svg viewBox="0 0 140 160" class="${sizeClass} product-visual" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="70" cy="146" rx="34" ry="5" fill="#23211E" fill-opacity="0.1"/>
+            <rect x="44" y="54" width="52" height="90" rx="12" fill="#8C583A"/>
+            <rect x="50" y="62" width="7" height="74" rx="3.5" fill="#FAF8F5" fill-opacity="0.22"/>
+            <rect x="59" y="38" width="22" height="16" rx="3" fill="#23211E"/>
+            <path d="M63 38V22C63 18.134 66.134 15 70 15C73.866 15 77 18.134 77 22V38H63Z" fill="#3A3631"/>
+            <rect x="50" y="74" width="40" height="54" rx="3" fill="#FAF8F5"/>
+            <line x1="57" y1="86" x2="83" y2="86" stroke="#23211E" stroke-width="1.5"/>
+            <circle cx="70" cy="102" r="7" stroke="${accentColor}" stroke-width="1.4"/>
+            <line x1="59" y1="117" x2="81" y2="117" stroke="#8A8379" stroke-width="1.1"/>
+          </svg>
+        `;
+      }
+      if (vesselType === 'frosted-pump') {
+        return `
+          <svg viewBox="0 0 140 160" class="${sizeClass} product-visual" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="70" cy="146" rx="36" ry="5" fill="#23211E" fill-opacity="0.1"/>
+            <rect x="42" y="50" width="56" height="94" rx="14" fill="#FAF8F5" stroke="#D8D0C3" stroke-width="1.5"/>
+            <rect x="58" y="34" width="24" height="16" rx="3" fill="#D5CEC2"/>
+            <path d="M65 34V22H84L88 26H65" fill="#23211E"/>
+            <rect x="49" y="70" width="42" height="58" rx="3" fill="#F3EFE8"/>
+            <line x1="56" y1="84" x2="84" y2="84" stroke="#23211E" stroke-width="1.5"/>
+            <line x1="60" y1="93" x2="80" y2="93" stroke="${accentColor}" stroke-width="1.4"/>
+            <ellipse cx="70" cy="111" rx="8" ry="5" fill="${accentColor}" fill-opacity="0.35"/>
+          </svg>
+        `;
+      }
+      if (vesselType === 'cream-jar') {
+        return `
+          <svg viewBox="0 0 140 160" class="${sizeClass} product-visual" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="70" cy="144" rx="42" ry="5" fill="#23211E" fill-opacity="0.1"/>
+            <rect x="34" y="76" width="72" height="64" rx="14" fill="#EDF1EC" stroke="#B7C4B4" stroke-width="1.5"/>
+            <rect x="30" y="60" width="80" height="18" rx="7" fill="${accentColor}"/>
+            <rect x="44" y="90" width="52" height="36" rx="3" fill="#FAF8F5"/>
+            <line x1="53" y1="103" x2="87" y2="103" stroke="#23211E" stroke-width="1.5"/>
+            <line x1="58" y1="113" x2="82" y2="113" stroke="#C47D64" stroke-width="1.3"/>
+          </svg>
+        `;
+      }
+      if (vesselType === 'ceramic-candle') {
+        return `
+          <svg viewBox="0 0 140 160" class="${sizeClass} product-visual" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="70" cy="145" rx="40" ry="5" fill="#23211E" fill-opacity="0.1"/>
+            <path d="M70 42C70 42 76 50 76 55C76 58.3 73.3 61 70 61C66.7 61 64 58.3 64 55C64 50 70 42 70 42Z" fill="#D69983"/>
+            <rect x="69" y="60" width="2" height="10" fill="#23211E"/>
+            <rect x="36" y="68" width="68" height="74" rx="12" fill="#E6DFD3" stroke="#CFC5B4" stroke-width="1.5"/>
+            <rect x="46" y="84" width="48" height="44" rx="3" fill="#FAF8F5"/>
+            <line x1="54" y1="98" x2="86" y2="98" stroke="#23211E" stroke-width="1.5"/>
+            <line x1="58" y1="108" x2="82" y2="108" stroke="${accentColor}" stroke-width="1.4"/>
+            <line x1="61" y1="117" x2="79" y2="117" stroke="#8A8379" stroke-width="1"/>
+          </svg>
+        `;
+      }
+      if (vesselType === 'mist-bottle') {
+        return `
+          <svg viewBox="0 0 140 160" class="${sizeClass} product-visual" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="70" cy="146" rx="34" ry="5" fill="#23211E" fill-opacity="0.1"/>
+            <rect x="45" y="54" width="50" height="90" rx="13" fill="#F5E6E2" stroke="#DFC8C2" stroke-width="1.5"/>
+            <rect x="59" y="36" width="22" height="18" rx="3" fill="#23211E"/>
+            <rect x="62" y="24" width="16" height="12" rx="2" fill="#D5CEC2"/>
+            <rect x="51" y="74" width="38" height="54" rx="3" fill="#FAF8F5"/>
+            <circle cx="70" cy="95" r="8" fill="${accentColor}" fill-opacity="0.25" stroke="${accentColor}" stroke-width="1.2"/>
+            <line x1="57" y1="113" x2="83" y2="113" stroke="#23211E" stroke-width="1.4"/>
+          </svg>
+        `;
+      }
+      // Default: gift-box
+      return `
+        <svg viewBox="0 0 140 160" class="${sizeClass} product-visual" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="70" cy="145" rx="46" ry="5" fill="#23211E" fill-opacity="0.1"/>
+          <rect x="28" y="64" width="84" height="78" rx="8" fill="#EAE3D6" stroke="#D1C6B4" stroke-width="1.5"/>
+          <rect x="24" y="52" width="92" height="16" rx="5" fill="#FAF8F5" stroke="#D1C6B4" stroke-width="1.5"/>
+          <rect x="65" y="52" width="10" height="90" fill="${accentColor}"/>
+          <circle cx="70" cy="98" r="11" fill="#A5634C"/>
+          <circle cx="70" cy="98" r="7" stroke="#FAF8F5" stroke-width="1" stroke-dasharray="2 2"/>
+        </svg>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // 2. APPLICATION STATE
+    // ---------------------------------------------------------
+    const state = {
+      activeCategory: 'All',
+      searchQuery: '',
+      // Pre-populate cart with 2 refined items so user sees live progress & interactivity immediately
+      cart: [
+        {
+          uid: 'p1',
+          name: 'Nocturne Blue Tansy & Rosehip Elixir',
+          subtitle: '30 ml / 1.0 fl oz',
+          price: 68,
+          qty: 1,
+          vesselType: 'amber-dropper',
+          accentColor: '#7A8B76'
+        },
+        {
+          uid: 'p6',
+          name: 'Damask Rose & White Tea Hydrosol Mist',
+          subtitle: '100 ml / 3.4 fl oz',
+          price: 38,
+          qty: 1,
+          vesselType: 'mist-bottle',
+          accentColor: '#C47D64'
+        }
+      ],
+      giftWrap: true,
+      builder: {
+        boxColor: 'ivory',
+        selectedIds: ['p1', 'p4'], // Start with 2 items selected so user can pick the 3rd right away!
+        salutation: 'For Clara,',
+        message: 'Wishing you slow mornings, quiet rituals, and radiant skin all season long.',
+        sender: 'With warmth, Camille'
+      }
+    };
+
+    const BOX_THEMES = {
+      ivory: {
+        label: 'Linen Ivory',
+        edition: 'Linen Ivory Edition',
+        cardBg: '#EAE3D6',
+        textClass: 'text-charcoal'
+      },
+      sage: {
+        label: 'Sage Botanical',
+        edition: 'Sage Botanical Edition',
+        cardBg: '#DCE4DA',
+        textClass: 'text-charcoal'
+      },
+      clay: {
+        label: 'Terracotta Clay',
+        edition: 'Terracotta Clay Edition',
+        cardBg: '#EBD6CE',
+        textClass: 'text-charcoal'
+      }
+    };
+
+    // ---------------------------------------------------------
+    // 3. ANNOUNCEMENT BAR ROTATOR
+    // ---------------------------------------------------------
+    const ANNOUNCEMENTS = [
+      'Complimentary Botanical Gift Wrapping & Sample Trio on Orders Over $75',
+      'Build a Custom 3-Piece Gift Box & Enjoy 15% Bundle Savings',
+      'Cold-Pressed in Small Batches • Plastic-Neutral Apothecary Glass'
+    ];
+    let announcementIdx = 0;
+    const announcementEl = document.getElementById('announcementText');
+
+    function updateAnnouncement(dir = 1) {
+      announcementEl.style.opacity = '0';
+      setTimeout(() => {
+        announcementIdx = (announcementIdx + dir + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length;
+        announcementEl.textContent = ANNOUNCEMENTS[announcementIdx];
+        announcementEl.style.opacity = '1';
+      }, 180);
+    }
+
+    document.getElementById('prevAnnouncement').addEventListener('click', () => updateAnnouncement(-1));
+    document.getElementById('nextAnnouncement').addEventListener('click', () => updateAnnouncement(1));
+    setInterval(() => updateAnnouncement(1), 6000);
+
+    // ---------------------------------------------------------
+    // 4. TOAST NOTIFICATION HELPER
+    // ---------------------------------------------------------
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    // ---------------------------------------------------------
+    // 5. CATALOG RENDERING & FILTERING
+    // ---------------------------------------------------------
+    function renderCatalog() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyCatalogState');
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = PRODUCTS.filter((p) => {
+        const matchesCategory = state.activeCategory === 'All' || p.category === state.activeCategory;
+        const matchesSearch =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.ingredients.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map(
+          (product) => `
+          <article class="group rounded-3xl bg-alabaster border border-borderline overflow-hidden flex flex-col justify-between hover:shadow-soft hover:border-sage/50 transition-all duration-300">
+            <div>
+              <!-- Visual Showcase Area -->
+              <div class="relative h-64 bg-gradient-to-br ${product.bgTint} flex items-center justify-center p-6 overflow-hidden">
+                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-alabaster/90 backdrop-blur-xs text-[11px] font-medium text-charcoal border border-borderline/80">
+                  ${product.badge}
+                </span>
+
+                <button
+                  type="button"
+                  data-quick-view="${product.id}"
+                  aria-label="Quick view ${product.name}"
+                  class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-alabaster/90 text-charcoal flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-charcoal hover:text-alabaster transition shadow-xs"
+                  title="Quick View"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+
+                <div data-quick-view="${product.id}" class="cursor-pointer">
+                  ${renderVesselSVG(product.vesselType, product.accentColor, false)}
+                </div>
+              </div>
+
+              <!-- Card Details -->
+              <div class="p-5 pb-3">
+                <div class="flex items-center justify-between text-[11px] text-charcoal-subtle mb-1">
+                  <span>${product.category}</span>
+                  <span class="flex items-center gap-1 text-charcoal font-medium">
+                    <span class="text-clay">★</span> ${product.rating} <span class="text-charcoal-subtle font-normal">(${product.reviews})</span>
+                  </span>
+                </div>
+
+                <h3 data-quick-view="${product.id}" class="font-serif text-xl sm:text-[22px] leading-snug text-charcoal group-hover:text-sage-dark transition cursor-pointer">
+                  ${product.name}
+                </h3>
+
+                <p class="text-xs text-charcoal-muted mt-1.5 line-clamp-1">
+                  ${product.ingredients}
+                </p>
+                <p class="text-[11px] text-charcoal-subtle mt-0.5">${product.volume}</p>
+              </div>
+            </div>
+
+            <!-- Price & Actions -->
+            <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
+              <span class="font-serif text-2xl text-charcoal font-medium">$${product.price}</span>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  data-quick-view="${product.id}"
+                  class="px-3 py-2 rounded-xl border border-borderline text-xs font-medium text-charcoal-muted hover:text-charcoal hover:bg-cream transition"
+                >
+                  Details
+                </button>
+                <button
+                  type="button"
+                  data-add-to-cart="${product.id}"
+                  class="px-3.5 py-2 rounded-xl bg-charcoal text-alabaster text-xs font-medium hover:bg-sage-dark transition"
+                >
+                  + Add
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    // Category filter click listeners
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeCategory = btn.dataset.category;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.classList.remove('bg-charcoal', 'text-alabaster', 'active');
+          b.classList.add('bg-cream', 'text-charcoal-muted', 'border', 'border-borderline');
+        });
+        btn.classList.add('bg-charcoal', 'text-alabaster', 'active');
+        btn.classList.remove('bg-cream', 'text-charcoal-muted', 'border', 'border-borderline');
+        renderCatalog();
+      });
+    });
+
+    // Header/Footer category quick links
+    document.querySelectorAll('[data-filter-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const cat = link.dataset.filterLink;
+        const targetBtn = document.querySelector(`.filter-btn[data-category="${cat}"]`);
+        if (targetBtn) targetBtn.click();
+      });
+    });
+
+    // Search input handlers
+    const catalogSearchInput = document.getElementById('catalogSearchInput');
+    const clearCatalogSearch = document.getElementById('clearCatalogSearch');
+
+    catalogSearchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      clearCatalogSearch.classList.toggle('hidden', !state.searchQuery);
+      renderCatalog();
+    });
+
+    clearCatalogSearch.addEventListener('click', () => {
+      state.searchQuery = '';
+      catalogSearchInput.value = '';
+      clearCatalogSearch.classList.add('hidden');
+      renderCatalog();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      state.searchQuery = '';
+      catalogSearchInput.value = '';
+      clearCatalogSearch.classList.add('hidden');
+      document.querySelector('.filter-btn[data-category="All"]').click();
+    });
+
+    document.getElementById('openSearchBtn').addEventListener('click', () => {
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => catalogSearchInput.focus(), 450);
+    });
+
+    // ---------------------------------------------------------
+    // 6. QUICK VIEW MODAL
+    // ---------------------------------------------------------
+    const quickViewModal = document.getElementById('quickViewModal');
+    const quickViewBody = document.getElementById('quickViewBody');
+
+    function openQuickView(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      quickViewBody.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+          <div class="md:col-span-5 rounded-2xl bg-gradient-to-br ${product.bgTint} p-8 flex flex-col items-center justify-center border border-borderline">
+            <span class="self-start px-3 py-1 rounded-full bg-alabaster text-[11px] font-medium text-charcoal mb-4">
+              ${product.badge}
+            </span>
+            ${renderVesselSVG(product.vesselType, product.accentColor, false)}
+            <span class="text-xs text-charcoal-muted mt-4">${product.volume}</span>
+          </div>
+
+          <div class="md:col-span-7 space-y-4">
+            <div class="flex items-center gap-2 text-xs text-charcoal-muted">
+              <span class="uppercase tracking-wider font-semibold text-sage-dark">${product.category}</span>
+              <span>•</span>
+              <span>★ ${product.rating} (${product.reviews} Reviews)</span>
+            </div>
+
+            <h3 class="font-serif text-3xl sm:text-4xl text-charcoal leading-tight">${product.name}</h3>
+            <p class="font-serif text-2xl text-charcoal font-medium">$${product.price}.00</p>
+
+            <p class="text-sm text-charcoal-muted leading-relaxed">
+              ${product.description}
+            </p>
+
+            <div class="p-4 rounded-2xl bg-cream/80 border border-borderline space-y-2 text-xs">
+              <div>
+                <span class="font-semibold text-charcoal">Key Botanical Actives: </span>
+                <span class="text-charcoal-muted">${product.ingredients}</span>
+              </div>
+              <div>
+                <span class="font-semibold text-charcoal">Suited For: </span>
+                <span class="text-charcoal-muted">${product.skinTypes}</span>
+              </div>
+              <div>
+                <span class="font-semibold text-charcoal">Application Ritual: </span>
+                <span class="text-charcoal-muted">${product.ritual}</span>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+              <button
+                type="button"
+                id="modalAddToCartBtn"
+                class="flex-1 py-3.5 px-6 rounded-xl bg-charcoal text-alabaster text-sm font-medium hover:bg-sage-dark transition"
+              >
+                Add to Bag — $${product.price}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('modalAddToCartBtn').addEventListener('click', () => {
+        addProductToCart(product.id);
+        closeQuickView();
+      });
+
+      quickViewModal.classList.remove('opacity-0', 'invisible');
+    }
+
+    function closeQuickView() {
+      quickViewModal.classList.add('opacity-0', 'invisible');
+    }
+
+    document.getElementById('closeQuickViewBtn').addEventListener('click', closeQuickView);
+    quickViewModal.addEventListener('click', (e) => {
+      if (e.target === quickViewModal) closeQuickView();
+    });
+
+    // Delegated clicks for product grid & journal links
+    document.addEventListener('click', (e) => {
+      const qvTrigger = e.target.closest('[data-quick-view]');
+      if (qvTrigger) {
+        openQuickView(qvTrigger.dataset.quickView);
+        return;
+      }
+      const qpTrigger = e.target.closest('[data-quick-product]');
+      if (qpTrigger) {
+        openQuickView(qpTrigger.dataset.quickProduct);
+        return;
+      }
+      const addTrigger = e.target.closest('[data-add-to-cart]');
+      if (addTrigger) {
+        addProductToCart(addTrigger.dataset.addToCart);
+      }
+    });
+
+    // ---------------------------------------------------------
+    // 7. INTERACTIVE CUSTOM GIFT BOX BUILDER
+    // ---------------------------------------------------------
+    const BUILDER_CANDIDATES = PRODUCTS.filter((p) => p.category !== 'Gift Sets');
+
+    function renderGiftBuilder() {
+      const pickerEl = document.getElementById('builderProductPicker');
+      const slotsEl = document.getElementById('giftBoxVisualSlots');
+      const counterEl = document.getElementById('builderSlotCounter');
+      const previewCard = document.getElementById('giftBoxPreviewCard');
+      const previewTag = document.getElementById('previewBoxTag');
+      const selectedBoxLabel = document.getElementById('selectedBoxLabel');
+      const origPriceEl = document.getElementById('bundleOriginalPrice');
+      const finalPriceEl = document.getElementById('bundleFinalPrice');
+      const addBoxBtn = document.getElementById('addCustomBoxBtn');
+      const hintEl = document.getElementById('builderValidationHint');
+
+      const theme = BOX_THEMES[state.builder.boxColor];
+      previewCard.style.backgroundColor = theme.cardBg;
+      previewTag.textContent = theme.edition;
+      selectedBoxLabel.textContent = theme.label;
+
+      const selectedCount = state.builder.selectedIds.length;
+      counterEl.textContent = `${selectedCount} / 3 Selected`;
+
+      // Render picker list
+      pickerEl.innerHTML = BUILDER_CANDIDATES.map((item) => {
+        const isSelected = state.builder.selectedIds.includes(item.id);
+        const isDisabled = !isSelected && selectedCount >= 3;
+        return `
+          <button
+            type="button"
+            data-toggle-builder-item="${item.id}"
+            ${isDisabled ? 'disabled' : ''}
+            class="flex items-center justify-between gap-3 p-3 rounded-2xl border text-left transition ${
+              isSelected
+                ? 'border-charcoal bg-cream/80 shadow-xs'
+                : isDisabled
+                ? 'border-borderline/60 bg-alabaster/50 opacity-45 cursor-not-allowed'
+                : 'border-borderline bg-alabaster hover:border-sage'
+            }"
+          >
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-11 rounded-xl bg-cream flex items-center justify-center shrink-0">
+                ${renderVesselSVG(item.vesselType, item.accentColor, true)}
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-medium text-charcoal truncate">${item.name}</p>
+                <p class="text-[11px] text-charcoal-subtle">$${item.price} • ${item.volume.split('/')[0].trim()}</p>
+              </div>
+            </div>
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0 ${
+              isSelected ? 'bg-charcoal text-alabaster' : 'border border-borderline text-charcoal-muted'
+            }">
+              ${isSelected ? '✓' : '+'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      // Render 3 visual slots in preview
+      const slotHTML = [];
+      let rawSum = 0;
+      for (let i = 0; i < 3; i++) {
+        const pid = state.builder.selectedIds[i];
+        const product = PRODUCTS.find((p) => p.id === pid);
+        if (product) {
+          rawSum += product.price;
+          slotHTML.push(`
+            <div class="relative rounded-xl bg-cream/80 border border-borderline p-2.5 flex flex-col items-center text-center">
+              <button
+                type="button"
+                data-remove-slot="${product.id}"
+                aria-label="Remove ${product.name}"
+                class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-alabaster text-charcoal-muted hover:text-charcoal text-[10px] flex items-center justify-center border border-borderline"
+              >
+                ✕
+              </button>
+              ${renderVesselSVG(product.vesselType, product.accentColor, true)}
+              <p class="text-[10px] font-medium text-charcoal line-clamp-1 mt-1.5">${product.name}</p>
+              <span class="text-[10px] text-charcoal-subtle">$${product.price}</span>
+            </div>
+          `);
+        } else {
+          slotHTML.push(`
+            <div class="rounded-xl border border-dashed border-charcoal/25 bg-alabaster/50 p-2.5 flex flex-col items-center justify-center text-center min-h-[118px]">
+              <span class="w-7 h-7 rounded-full bg-cream text-charcoal-subtle text-xs flex items-center justify-center mb-1.5">+</span>
+              <p class="text-[10px] font-medium text-charcoal-muted">Slot ${i + 1}</p>
+              <p class="text-[9px] text-charcoal-subtle">Choose item</p>
+            </div>
+          `);
+        }
+      }
+      slotsEl.innerHTML = slotHTML.join('');
+
+      // Calculate 15% savings
+      const discounted = (rawSum * 0.85).toFixed(2);
+      origPriceEl.textContent = `$${rawSum.toFixed(2)}`;
+      finalPriceEl.textContent = `$${discounted}`;
+
+      const isComplete = selectedCount === 3;
+      addBoxBtn.disabled = !isComplete;
+      hintEl.classList.toggle('hidden', isComplete);
+    }
+
+    // Box Aesthetic Selection
+    document.querySelectorAll('.box-style-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.builder.boxColor = btn.dataset.box;
+        document.querySelectorAll('.box-style-btn').forEach((b) => {
+          b.classList.remove('active', 'border-2', 'border-charcoal', 'bg-cream/60');
+          b.classList.add('border', 'border-borderline', 'bg-alabaster');
+        });
+        btn.classList.add('active', 'border-2', 'border-charcoal', 'bg-cream/60');
+        btn.classList.remove('border', 'border-borderline', 'bg-alabaster');
+        renderGiftBuilder();
+      });
+    });
+
+    // Toggle products in Gift Box Builder
+    document.addEventListener('click', (e) => {
+      const toggleBtn = e.target.closest('[data-toggle-builder-item]');
+      if (toggleBtn) {
+        const id = toggleBtn.dataset.toggleBuilderItem;
+        const idx = state.builder.selectedIds.indexOf(id);
+        if (idx > -1) {
+          state.builder.selectedIds.splice(idx, 1);
+        } else if (state.builder.selectedIds.length < 3) {
+          state.builder.selectedIds.push(id);
+        }
+        renderGiftBuilder();
+      }
+
+      const removeSlotBtn = e.target.closest('[data-remove-slot]');
+      if (removeSlotBtn) {
+        const id = removeSlotBtn.dataset.removeSlot;
+        state.builder.selectedIds = state.builder.selectedIds.filter((item) => item !== id);
+        renderGiftBuilder();
+      }
+    });
+
+    // Live Gift Stationery Inputs
+    const salutationInput = document.getElementById('giftRecipientInput');
+    const messageInput = document.getElementById('giftMessageInput');
+    const senderInput = document.getElementById('giftSenderInput');
+
+    salutationInput.addEventListener('input', (e) => {
+      state.builder.salutation = e.target.value;
+      document.getElementById('previewSalutation').textContent = e.target.value || 'For You,';
+    });
+
+    messageInput.addEventListener('input', (e) => {
+      state.builder.message = e.target.value;
+      document.getElementById('noteCharCount').textContent = `${e.target.value.length} / 140`;
+      document.getElementById('previewMessage').textContent =
+        e.target.value || 'A thoughtful botanical ritual curated especially for you.';
+    });
+
+    senderInput.addEventListener('input', (e) => {
+      state.builder.sender = e.target.value;
+      document.getElementById('previewSender').textContent = e.target.value;
+    });
+
+    // Add Custom Gift Box to Cart
+    document.getElementById('addCustomBoxBtn').addEventListener('click', () => {
+      if (state.builder.selectedIds.length !== 3) return;
+      const chosenProducts = state.builder.selectedIds.map((id) => PRODUCTS.find((p) => p.id === id));
+      const rawTotal = chosenProducts.reduce((sum, p) => sum + p.price, 0);
+      const bundlePrice = Number((rawTotal * 0.85).toFixed(2));
+      const theme = BOX_THEMES[state.builder.boxColor];
+
+      const customUid = 'custom-box-' + Date.now();
+      state.cart.push({
+        uid: customUid,
+        name: `Custom 3-Piece Gift Box (${theme.label})`,
+        subtitle: chosenProducts.map((p) => p.name.split(' ')[0] + ' ' + p.name.split(' ')[1]).join(' • '),
+        giftNote: `"${state.builder.message.slice(0, 65)}${state.builder.message.length > 65 ? '…' : ''}"`,
+        price: bundlePrice,
+        qty: 1,
+        vesselType: 'gift-box',
+        accentColor: state.builder.boxColor === 'sage' ? '#7A8B76' : '#C47D64'
+      });
+
+      renderCart();
+      openCartDrawer();
+      showToast('Custom 3-Piece Gift Box added to your bag');
+    });
+
+    // ---------------------------------------------------------
+    // 8. SHOPPING CART DRAWER LOGIC
+    // ---------------------------------------------------------
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const cartDrawer = document.getElementById('cartDrawer');
+
+    function openCartDrawer() {
+      cartBackdrop.classList.remove('opacity-0', 'invisible');
+      cartDrawer.classList.remove('translate-x-full');
+    }
+
+    function closeCartDrawer() {
+      cartBackdrop.classList.add('opacity-0', 'invisible');
+      cartDrawer.classList.add('translate-x-full');
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
+    cartBackdrop.addEventListener('click', (e) => {
+      if (e.target === cartBackdrop) closeCartDrawer();
+    });
+
+    function addProductToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = state.cart.find((item) => item.uid === product.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          uid: product.id,
+          name: product.name,
+          subtitle: product.volume,
+          price: product.price,
+          qty: 1,
+          vesselType: product.vesselType,
+          accentColor: product.accentColor
+        });
+      }
+
+      renderCart();
+      showToast(`Added "${product.name}" to your bag`);
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const badge = document.getElementById('cartBadge');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const progressText = document.getElementById('shippingProgressText');
+      const progressBar = document.getElementById('shippingProgressBar');
+      const shippingLabel = document.getElementById('cartShippingLabel');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badge.textContent = totalQty;
+      subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+
+      // Free shipping + Sample Trio threshold ($75)
+      const threshold = 75;
+      const pct = Math.min(100, (subtotal / threshold) * 100);
+      progressBar.style.width = `${pct}%`;
+
+      if (subtotal >= threshold) {
+        progressText.innerHTML = `You’ve unlocked <strong class="text-sage-dark">Complimentary Shipping &amp; Sample Trio!</strong>`;
+        shippingLabel.textContent = 'Complimentary';
+        shippingLabel.className = 'font-medium text-sage-dark';
+      } else {
+        const diff = (threshold - subtotal).toFixed(2);
+        progressText.innerHTML = `Add <strong class="text-charcoal">$${diff}</strong> more for Complimentary Gift Wrap &amp; Sample Trio`;
+        shippingLabel.textContent = subtotal === 0 ? '$0.00' : '$7.00';
+        shippingLabel.className = 'font-medium text-charcoal';
+      }
+
+      if (state.cart.length === 0) {
+        checkoutBtn.disabled = true;
+        checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-14 h-14 rounded-full bg-cream border border-borderline flex items-center justify-center text-charcoal-subtle mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 016 0v2" />
+              </svg>
+            </div>
+            <p class="font-serif text-2xl text-charcoal">Your bag is currently empty</p>
+            <p class="text-xs text-charcoal-muted mt-1 max-w-xs">Explore our cold-pressed skincare or curate a custom 3-piece gift box.</p>
+          </div>
+        `;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+      container.innerHTML = state.cart
+        .map(
+          (item) => `
+          <div class="flex gap-3.5 p-3.5 rounded-2xl bg-cream/60 border border-borderline">
+            <div class="w-16 h-20 rounded-xl bg-alabaster border border-borderline flex items-center justify-center shrink-0">
+              ${renderVesselSVG(item.vesselType, item.accentColor, true)}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-serif text-lg leading-snug text-charcoal">${item.name}</h4>
+                <button
+                  type="button"
+                  data-cart-remove="${item.uid}"
+                  aria-label="Remove item"
+                  class="text-xs text-charcoal-subtle hover:text-clay-dark transition p-1"
+                >
+                  ✕
+                </button>
+              </div>
+              <p class="text-[11px] text-charcoal-muted mt-0.5">${item.subtitle}</p>
+              ${item.giftNote ? `<p class="handwritten-note text-xs text-clay-dark mt-1">${item.giftNote}</p>` : ''}
+
+              <div class="flex items-center justify-between mt-3">
+                <div class="inline-flex items-center rounded-lg bg-alabaster border border-borderline">
+                  <button type="button" data-cart-dec="${item.uid}" class="px-2.5 py-1 text-xs text-charcoal hover:bg-cream transition">−</button>
+                  <span class="px-2.5 py-1 text-xs font-medium text-charcoal">${item.qty}</span>
+                  <button type="button" data-cart-inc="${item.uid}" class="px-2.5 py-1 text-xs text-charcoal hover:bg-cream transition">+</button>
+                </div>
+                <span class="font-serif text-lg font-medium text-charcoal">$${(item.price * item.qty).toFixed(2)}</span>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // Cart item quantity & removal handlers
+    document.getElementById('cartItemsContainer').addEventListener('click', (e) => {
+      const inc = e.target.closest('[data-cart-inc]');
+      const dec = e.target.closest('[data-cart-dec]');
+      const rem = e.target.closest('[data-cart-remove]');
+
+      if (inc) {
+        const item = state.cart.find((i) => i.uid === inc.dataset.cartInc);
+        if (item) item.qty += 1;
+        renderCart();
+      } else if (dec) {
+        const idx = state.cart.findIndex((i) => i.uid === dec.dataset.cartDec);
+        if (idx > -1) {
+          if (state.cart[idx].qty > 1) {
+            state.cart[idx].qty -= 1;
+          } else {
+            state.cart.splice(idx, 1);
+          }
+        }
+        renderCart();
+      } else if (rem) {
+        state.cart = state.cart.filter((i) => i.uid !== rem.dataset.cartRemove);
+        renderCart();
+      }
+    });
+
+    // Checkout Modal Flow
+    const checkoutModal = document.getElementById('checkoutModal');
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (state.cart.length === 0) return;
+      const hasWrap = document.getElementById('giftWrapCheckbox').checked;
+      document.getElementById('checkoutSummaryLine').textContent = hasWrap
+        ? 'Includes complimentary linen gift wrapping & botanical wax seal'
+        : 'Standard plastic-neutral apothecary parcel';
+
+      closeCartDrawer();
+      checkoutModal.classList.remove('opacity-0', 'invisible');
+      state.cart = [];
+      renderCart();
+    });
+
+    document.getElementById('closeCheckoutModalBtn').addEventListener('click', () => {
+      checkoutModal.classList.add('opacity-0', 'invisible');
+    });
+
+    // ---------------------------------------------------------
+    // 9. MOBILE MENU DRAWER & NEWSLETTER
+    // ---------------------------------------------------------
+    const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+    const mobileMenuDrawer = document.getElementById('mobileMenuDrawer');
+
+    function openMobileMenu() {
+      mobileMenuBackdrop.classList.remove('opacity-0', 'invisible');
+      mobileMenuDrawer.classList.remove('-translate-x-full');
+    }
+
+    function closeMobileMenu() {
+      mobileMenuBackdrop.classList.add('opacity-0', 'invisible');
+      mobileMenuDrawer.classList.add('-translate-x-full');
+    }
+
+    document.getElementById('openMobileMenuBtn').addEventListener('click', openMobileMenu);
+    document.getElementById('closeMobileMenuBtn').addEventListener('click', closeMobileMenu);
+    mobileMenuBackdrop.addEventListener('click', (e) => {
+      if (e.target === mobileMenuBackdrop) closeMobileMenu();
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Newsletter Form
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const feedback = document.getElementById('newsletterFeedback');
+      feedback.classList.remove('hidden');
+      document.getElementById('newsletterEmail').value = '';
+    });
+
+    // Escape key closes overlays
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeQuickView();
+        closeCartDrawer();
+        closeMobileMenu();
+        checkoutModal.classList.add('opacity-0', 'invisible');
+      }
+    });
+
+    // ---------------------------------------------------------
+    // 10. INITIALIZE STOREFRONT
+    // ---------------------------------------------------------
+    renderCatalog();
+    renderGiftBuilder();
+    renderCart();
+  </script>
+</body>
+</html>
